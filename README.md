@@ -21,7 +21,7 @@ meter's vault opens, they tear its coin box out by hand and break it open later 
 
 ## Requirements
 
-- [whip_core](https://github.com/WHIPFX/whip_core) 1.6 or newer (tested on 1.6.3). No changes to whip_core are
+- [whip_core](https://github.com/WHIPFX/whip_core) 1.6.2 or newer (tested on 1.6.3). No changes to whip_core are
   needed.
 - OneSync, as WHIP already needs.
 - Optional: [whip_voice](https://github.com/WHIPFX/whip_voice) for the alarm. Without it there is no alarm, and

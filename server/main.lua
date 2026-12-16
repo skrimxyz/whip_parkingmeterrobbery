@@ -305,7 +305,7 @@ Whip.register(function()
             publish()
         end
         if not Whip.core:IsSessionCurrent(source, player.session) then return false, 'You are no longer the same character' end
-        local where, addWhy = Whip.core:AddItem(source, ITEM, 1, nil, 'Parking meter coin box')
+        local where, addWhy = Whip.core:AddItem(source, ITEM, 1, false, 'Parking meter coin box')
         if not where then return false, addWhy end
         Whip.core:LogActivity(source, 'whip_parkingmeterrobbery_robbed', {
             detail = ('a coin box from a parking meter at %.0f, %.0f'):format(o.x, o.y),
