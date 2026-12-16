@@ -66,6 +66,12 @@ local function reach()
     return Config.Reach + 2.5
 end
 
+local function stillNear(source, x, y, z)
+    local ped = GetPlayerPed(source)
+    if ped == 0 then return false end
+    return #(GetEntityCoords(ped) - vector3(x, y, z)) <= reach()
+end
+
 local function publish()
     GlobalState[OPEN_KEY] = openLocks
 end
@@ -172,6 +178,9 @@ Whip.register(function()
             local paid, why = Whip.core:PayPlayer(source, amount, { method = 'cash', reason = 'Parking meter coin box' })
             if not paid then return false, why end
             Whip.core:NotifyPlayer(source, ('$%d in coins'):format(amount), 'success')
+            Whip.core:LogActivity(source, 'whip_parkingmeterrobbery_cashed', {
+                detail = ('$%d from a parking meter coin box'):format(amount),
+            })
             return true
         end,
     })
@@ -224,6 +233,10 @@ Whip.register(function()
             end
             return false, WHY[why] or 'You stopped picking the lock'
         end
+        if not stillNear(source, lock.x, lock.y, lock.z) then
+            free(meter, lock)
+            return false, 'You walked away from the meter'
+        end
 
         lastRob[player.charId] = os.time()
         showOpen(meter, lock)
@@ -268,11 +281,13 @@ Whip.register(function()
             TriggerClientEvent('whip_parkingmeterrobbery:letGo', source)
             return false, 'The coin box is gone'
         end
-        if not passed or not current then
+        local near = current and stillNear(source, o.x, o.y, o.z)
+        if not passed or not near then
             o.box = 'out'
             publish()
             TriggerClientEvent('whip_parkingmeterrobbery:letGo', source)
             if not current then return false, 'You are no longer the same character' end
+            if not near then return false, 'You walked away from the meter' end
             if why == 'failed' then return false, 'It held: try again' end
             return false, WHY[why] or 'You let go of the coin box'
         end
@@ -289,7 +304,7 @@ Whip.register(function()
             o.box = 'gone'
             publish()
         end
-        if not Whip.core:IsSessionCurrent(source, player.session) then return false end
+        if not Whip.core:IsSessionCurrent(source, player.session) then return false, 'You are no longer the same character' end
         local where, addWhy = Whip.core:AddItem(source, ITEM, 1, nil, 'Parking meter coin box')
         if not where then return false, addWhy end
         Whip.core:LogActivity(source, 'whip_parkingmeterrobbery_robbed', {

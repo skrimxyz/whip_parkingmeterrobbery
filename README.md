@@ -89,8 +89,9 @@ While you rip, only the camera moves; the character stays at the box.
 
 ## Staff
 
-The Activity Log records each robbery: `whip_parkingmeterrobbery_opened` when a lock is picked, and
-`whip_parkingmeterrobbery_robbed` when a coin box is torn out.
+The Activity Log records each robbery: `whip_parkingmeterrobbery_opened` when a lock is picked,
+`whip_parkingmeterrobbery_robbed` when a coin box is torn out, and `whip_parkingmeterrobbery_cashed` when one is broken
+open (with the cash it held).
 
 The two minigames are also WHIP skill check games, so the Director's Skill Check card can use them:
 `whip_parkingmeterrobbery.pins` (the lock) and `whip_parkingmeterrobbery.rip` (the rip).

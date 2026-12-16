@@ -4,10 +4,11 @@ lua54 'yes'
 
 name 'whip_parkingmeterrobbery'
 description 'Rob parking meters: pick the pin lock (3D minigame), the meter opens its own vault, rip the coin box out (minigame) and break it open for the cash'
-version '1.0.0'
+version '1.0.1'
 
 dependency 'whip_core'
 whip_requires '1.0'
+whip_updates 'skrimxyz/whip_parkingmeterrobbery'
 
 shared_scripts {
     '@whip_core/lib/satellite.lua',

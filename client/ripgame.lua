@@ -68,6 +68,12 @@ function RipGame.run(token)
     return passed, why
 end
 
+AddEventHandler('onResourceStop', function(resource)
+    if resource ~= GetCurrentResourceName() or not current then return end
+    Whip.core:UnblockControls(BLOCK)
+    Whip.core:SetScreenOpen(false, SCREEN)
+end)
+
 function RipGame.cancel(token)
     if current and current.token == token then current.stop = true end
 end

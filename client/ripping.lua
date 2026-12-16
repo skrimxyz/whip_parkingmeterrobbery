@@ -45,3 +45,7 @@ RegisterNetEvent('whip_parkingmeterrobbery:rip', function()
 end)
 
 RegisterNetEvent('whip_parkingmeterrobbery:letGo', letGo)
+
+AddEventHandler('onResourceStop', function(resource)
+    if resource == GetCurrentResourceName() then letGo() end
+end)
