@@ -1,0 +1,105 @@
+:root {
+    --rip-size: 0.66;
+    --rip-low: 66vh;
+}
+
+.rip {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding-top: var(--rip-low);
+    pointer-events: none;
+    font-family: var(--ui-font);
+    color: var(--ui-text);
+    opacity: 0;
+    transition: opacity var(--ui-fade) ease;
+}
+.rip.open { opacity: 1; }
+
+.rip-box {
+    zoom: calc(var(--ui-scale) * var(--ui-zoom-inventory) * var(--rip-size));
+    width: 168px;
+    transform: scale(0.94);
+    transition: transform 0.28s var(--ui-ease);
+}
+.rip.open .rip-box { transform: scale(1); }
+
+.rip-ringwrap { position: relative; width: 168px; height: 168px; }
+.rip-ring {
+    width: 168px;
+    height: 168px;
+    transform: rotate(-90deg);
+}
+.rip-ring circle { fill: none; stroke-width: 14; }
+.rip-track { stroke: var(--ui-surface); }
+.rip-fill { stroke: var(--ui-pill); transition: stroke 0.15s ease; }
+.rip.passed .rip-fill { stroke: var(--ui-success); }
+.rip.failed .rip-fill { stroke: var(--ui-error); }
+
+.rip-cap {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 64px;
+    height: 64px;
+    margin: -32px 0 0 -32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--ui-surface);
+    border: var(--ui-slot-line-w-lg) solid var(--ui-slot-line-hover);
+    border-radius: var(--ui-radius-row);
+    box-shadow: var(--ui-slot-lift);
+    transition: transform 0.12s var(--ui-ease-bounce), background 0.12s ease, border-color 0.12s ease;
+}
+.rip-cap.down {
+    transform: scale(0.88);
+    background: var(--ui-pill);
+    border-color: var(--ui-pill);
+    transition-duration: 0.03s;
+}
+.rip-key {
+    font-size: 30px;
+    font-weight: var(--ui-fw-bold);
+    line-height: 1;
+    transition: color 0.12s ease;
+}
+.rip-cap.down .rip-key { color: var(--ui-pill-ink); transition-duration: 0.03s; }
+.rip-pad { display: none; width: 34px; height: 34px; }
+.rip.pad .rip-key { display: none; }
+.rip.pad .rip-pad { display: block; }
+
+.rip-pips {
+    display: flex;
+    gap: var(--ui-sp-3);
+    margin: var(--ui-sp-6) 24px 0;
+}
+.rip-pip {
+    position: relative;
+    flex: 1;
+    height: 8px;
+    border-radius: var(--ui-radius-hair);
+    background: var(--ui-surface);
+    overflow: hidden;
+}
+.rip-pip i {
+    position: absolute;
+    inset: 0;
+    background: var(--ui-pill);
+    transform: scaleX(0);
+    transform-origin: left center;
+}
+.rip-pip.done i { transform: scaleX(1); transition: transform 0.25s var(--ui-ease); }
+.rip-pip.now { background: var(--ui-text-dim); }
+
+@keyframes ripShake {
+    0%, 100% { transform: translateX(0); }
+    12%  { transform: translateX(-8px); }
+    28%  { transform: translateX(6px); }
+    44%  { transform: translateX(-4px); }
+    60%  { transform: translateX(3px); }
+    76%  { transform: translateX(-1px); }
+}
+.rip.failed .rip-box { animation: ripShake 0.45s ease; }
